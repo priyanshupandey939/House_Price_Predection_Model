@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru House Price Predictor</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for high-quality icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-house-chimney logo-icon"></i>
+                <span class="logo-text">Aether<span class="logo-accent">Valuation</span></span>
+            </div>
+            <h1 class="main-title">Bengaluru House Price Predictor</h1>
+            <p class="subtitle">Estimate your property's value instantly using our advanced Gradient Boosting regression model trained on verified Bengaluru real estate data.</p>
+        </header>
+
+        <section class="predictor-card-wrapper">
+            <div class="predictor-card" id="predictor-card">
+                <form id="prediction-form" autocomplete="off">
+                    <div class="form-grid">
+                        <!-- Location Input with custom autocomplete -->
+                        <div class="input-group col-span-2">
+                            <label for="location-input">
+                                <i class="fa-solid fa-map-location-dot input-icon"></i> Location
+                            </label>
+                            <div class="autocomplete-container">
+                                <input 
+                                    type="text" 
+                                    id="location-input" 
+                                    placeholder="Search location (e.g. Whitefield, Electronic City...)" 
+                                    required
+                                >
+                                <button type="button" id="clear-location" class="clear-btn" aria-label="Clear location">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                                <div id="autocomplete-list" class="autocomplete-items hidden"></div>
+                            </div>
+                            <span class="input-helper">Start typing to choose from 1,280+ supported areas</span>
+                        </div>
+
+                        <!-- Square Feet Input -->
+                        <div class="input-group">
+                            <label for="sqft-input">
+                                <i class="fa-solid fa-maximize input-icon"></i> Total Area (Sq. Ft.)
+                            </label>
+                            <div class="number-input-wrapper">
+                                <input 
+                                    type="number" 
+                                    id="sqft-input" 
+                                    min="100" 
+                                    max="50000" 
+                                    placeholder="e.g. 1500" 
+                                    required
+                                >
+                                <span class="unit-badge">sqft</span>
+                            </div>
+                            <span class="input-helper">Minimum 100 sqft area</span>
+                        </div>
+
+                        <!-- BHK Input -->
+                        <div class="input-group">
+                            <label>
+                                <i class="fa-solid fa-bed input-icon"></i> BHK (Bedrooms)
+                            </label>
+                            <div class="segmented-control" id="bhk-control">
+                                <button type="button" class="segment-btn active" data-value="1">1</button>
+                                <button type="button" class="segment-btn" data-value="2">2</button>
+                                <button type="button" class="segment-btn" data-value="3">3</button>
+                                <button type="button" class="segment-btn" data-value="4">4</button>
+                                <button type="button" class="segment-btn" data-value="5">5+</button>
+                                <input type="hidden" id="bhk-input" value="1" required>
+                            </div>
+                        </div>
+
+                        <!-- Bathrooms Input -->
+                        <div class="input-group col-span-2">
+                            <label>
+                                <i class="fa-solid fa-bath input-icon"></i> Bathrooms
+                            </label>
+                            <div class="segmented-control" id="bath-control">
+                                <button type="button" class="segment-btn active" data-value="1">1</button>
+                                <button type="button" class="segment-btn" data-value="2">2</button>
+                                <button type="button" class="segment-btn" data-value="3">3</button>
+                                <button type="button" class="segment-btn" data-value="4">4</button>
+                                <button type="button" class="segment-btn" data-value="5">5+</button>
+                                <input type="hidden" id="bath-input" value="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span>Estimate House Price</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="result-card hidden" id="result-card">
+                <div class="result-header">
+                    <div class="pulse-ring">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h2>Estimated Valuation</h2>
+                </div>
+
+                <div class="result-details">
+                    <div class="price-container">
+                        <span class="currency-symbol">₹</span>
+                        <span class="price-value" id="price-output">0.00</span>
+                    </div>
+                    <div class="price-denomination" id="denomination-output">Lakhs</div>
+                </div>
+
+                <div class="spec-summary">
+                    <div class="spec-item">
+                        <span class="spec-label">Location</span>
+                        <span class="spec-value" id="summary-location">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Config</span>
+                        <span class="spec-value" id="summary-config">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Unit Price</span>
+                        <span class="spec-value" id="summary-rate">-</span>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>This is an AI generated estimation based on training data. Actual market rates may vary based on property age, builder reputation, and specific amenities.</span>
+                </div>
+
+                <button type="button" class="reset-btn" id="reset-btn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Calculate Another Property</span>
+                </button>
+            </div>
+
+            <!-- Loading overlay inside card wrapper -->
+            <div class="loader-overlay hidden" id="loader-overlay">
+                <div class="loader-content">
+                    <div class="quantum-spinner"></div>
+                    <h3>Analyzing Market Patterns...</h3>
+                    <p>Evaluating historical pricing, regional weights, and layout configurations.</p>
+                </div>
+            </div>
+
+            <!-- Error message container -->
+            <div class="error-toast hidden" id="error-toast">
+                <i class="fa-solid fa-triangle-exclamation toast-icon"></i>
+                <div class="toast-content">
+                    <h4>Oops! Something went wrong</h4>
+                    <p id="error-message">Unable to compute prediction.</p>
+                </div>
+                <button type="button" class="toast-close" id="close-toast">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Bengaluru House Valuation. All model weights and preprocessing datasets remain localized. Built with FastAPI & Vanilla Web Stack.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
