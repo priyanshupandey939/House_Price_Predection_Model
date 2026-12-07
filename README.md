@@ -1,6 +1,6 @@
 # 🏠 House Price Prediction Model
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Visit-success?style=for-the-badge)](https://house-price-predection-model-3.onrender.com)
+https://house-price-predection-model-4.onrender.com/
 
 [![Python](https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 
@@ -14,7 +14,7 @@ A Machine Learning web application that predicts house prices using a trained Gr
 
 ## 🚀 Live Demo
 
-👉 https://house-price-predection-model-3.onrender.com
+👉 https://house-price-predection-model-4.onrender.com/
 
 ## 📂 GitHub Repository
 
