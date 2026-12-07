@@ -1,7 +1,6 @@
 # 🏠 House Price Prediction Model
 
-https://house-price-predection-model-4.onrender.com/
-
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-VISIT-brightgreen?style=for-the-badge)](https://house-price-predection-model-4.onrender.com/)
 [![Python](https://img.shields.io/badge/Python-3.13-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.139-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
