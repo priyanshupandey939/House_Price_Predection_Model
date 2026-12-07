@@ -1,4 +1,4 @@
-dcument.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
     // --- STATE VARIABLES ---
     let locations = [];
     let activeAutocompleteIndex = -1;
